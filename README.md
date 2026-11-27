@@ -1,6 +1,6 @@
 # Invoice Intelligence
 
-**For testing, use invoices from `D:\Desktop\Projects\Invoice Data Extractor\invoice-extractor\unseen_data\invoices`.**
+**For testing, use invoices from `unseen_data\invoices`.**
 
 Invoice Intelligence is an AI-powered document intelligence application for extracting structured information from multilingual Indian GST invoices in PDF format. It combines deterministic PDF/OCR processing with Gemini-based semantic extraction and source grounding, then presents the results in a React review interface with PDF highlighting.
 
