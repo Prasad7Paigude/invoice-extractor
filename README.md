@@ -253,6 +253,13 @@ Frontend environment variables (see `frontend/.env.example`):
 - `VITE_API_BASE_URL` (default `/api`)
 - `VITE_MAX_UPLOAD_MB` (default `20`, must match backend `MAX_UPLOAD_MB`)
 
+## Deployment
+
+GitHub: https://github.com/Prasad7Paigude/invoice-extractor.git (`main`, public).
+Full setup for Render (Docker, Tesseract languages, env vars), Vercel (Vite build,
+`VITE_API_BASE_URL`), free-tier limits, and verification commands is in
+`docs/deployment.md`. No secret is committed or sent to the frontend.
+
 ## Phase discipline
 
 Phase 4 backend logic is unchanged. Frontend source mapping consumes the existing
