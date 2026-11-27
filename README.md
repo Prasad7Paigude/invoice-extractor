@@ -198,6 +198,49 @@ Dataset: `test_data_v1.1/` (9 fictional PDFs, 25 pages, 9 GT JSONs, 50 line item
   coordinate accuracy.
 - Nine synthetic invoices do **not** establish real-world production accuracy.
 
+## Live application
+
+- Frontend: https://frontend-seven-theta-mzkz40z8gx.vercel.app
+- Backend: https://invoice-extractor-api-3i3f.onrender.com
+- API docs: https://invoice-extractor-api-3i3f.onrender.com/docs
+
+## Final benchmark results (fresh run 20261127_224503)
+
+Historical results are preserved in `backend/.eval/run_20261127_215630/` and are **not** reused below. These values come from one fresh Gemini prediction per document: **9 seen + 12 unseen = 21 inferences**. Both datasets are synthetic; the unseen invoices are documented structural variations of seen references, so this is not an independent-distribution benchmark.
+
+| Metric | Seen | Unseen | Difference (pp) |
+|---|---:|---:|---:|
+| Invoice-field accuracy (raw) | 312/393 = 79.39% | 482/529 = 91.12% | +11.73 |
+| Invoice-field accuracy (normalized) | 323/393 = 82.19% | 488/529 = 92.25% | +10.06 |
+| Line-item field accuracy (raw) | 493/545 = 90.46% | 804/831 = 96.75% | +6.29 |
+| Line-item field accuracy (normalized) | 504/545 = 92.48% | 817/831 = 98.32% | +5.84 |
+| Complete-row accuracy (raw) | 17/50 = 34.00% | 57/78 = 73.08% | +39.08 |
+| Complete-row accuracy (normalized) | 25/50 = 50.00% | 67/78 = 85.90% | +35.90 |
+| Monetary accuracy | 343/345 = 99.42% | 518/519 = 99.81% | +0.39 |
+| Missing-field detection | 35/35 = 100% | 38/38 = 100% | 0.00 |
+| Grounding coverage | 619/1337 = 46.30% | 934/1983 = 47.10% | +0.80 |
+
+Higher unseen scores likely reflect the variation set's simpler/templated structure and fewer scanned-only documents, not model learning. Do not interpret them as real-world generalization.
+
+### Per-document summary (normalized invoice / line-item / complete-row)
+
+| Dataset | Documents | Range |
+|---|---:|---|
+| Seen | 9 | INV-01 100/100/100% … INV-04 67.44/84.00/0% |
+| Unseen | 12 | INV-10 100/100/100% … INV-19 86.67/95.45/50% |
+
+Full per-document metrics, rankings, grounding IoU, timings and raw predictions are in `backend/.eval/run_20261127_224503/`.
+
+### Validation summary
+
+- Backend: **105 passed** (existing suite, unchanged).
+- Frontend: 4 test files / **16 tests passed**; production build succeeded; lint reported 2 pre-existing warnings.
+- Local integration: all 9 seen invoices passed upload → process → extract → results → file.
+- Public deployment: health, CORS, docs and UI load passed; upload succeeded; public extraction succeeded on retry but **2 of 3 attempts returned 502** with Gemini 503s and Render restarts in logs (High-severity intermittent defect, documented in `docs/final_validation_report.md`).
+- Backend bundle contains no Gemini credential; frontend build contains no API key.
+
+Grounding IoU is reported only where ground truth exists: seen digital pages (366/366 matched boxes ≥0.50, mean ≈0.732); unseen digital pages (567/570 ≥0.50); unseen hybrid pre-raster scanned boxes (47/63 ≥0.50, mean ≈0.604). IoU is **not** extraction accuracy.
+
 ## Known quality issues
 
 Statuses and evidence are in `docs/extraction_quality_backlog.md`. Phase 6
