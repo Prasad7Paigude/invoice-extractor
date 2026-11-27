@@ -1,0 +1,1057 @@
+{
+  "document_id": "INV-21",
+  "reference_id": "INV-07",
+  "filename": "INV-21_multilingual_hybrid.pdf",
+  "language": [
+    "English",
+    "Hindi",
+    "Gujarati"
+  ],
+  "document_type": "hybrid",
+  "page_count": 5,
+  "synthetic_data_disclaimer": "All entities, GSTINs, PANs, addresses, and bank details are fictional and synthetic for software testing only.",
+  "invoice_metadata": {
+    "invoice_number": "IDR/2026-27/2109",
+    "invoice_date": "03-Nov-2026",
+    "due_date": "03-Dec-2026",
+    "po_number": "PO-MP-2026-2109",
+    "po_date": null,
+    "currency": "INR",
+    "invoice_type": "Tax Invoice (Multilingual Hybrid)",
+    "place_of_supply": "Madhya Pradesh (23)",
+    "reverse_charge": "No"
+  },
+  "seller": {
+    "name": "Malwa Pharma & Clean Utilities Pvt. Ltd. (Fictional)",
+    "address": "Plot 71, Pithampur Industrial Area Sector III\nIndore, Madhya Pradesh - 454775",
+    "gstin": "23AAAFM2109Y1Z1",
+    "pan": "AAAFM2109Y",
+    "state": "Madhya Pradesh",
+    "state_code": "23",
+    "email": "billing@malwa-fictional.example.in",
+    "phone": "+91-90000-02101"
+  },
+  "buyer": {
+    "name": "Vindhya Formulation Labs Ltd. (Fictional)",
+    "billing_address": "Plot 12, Govindpura Industrial Area\nBhopal, Madhya Pradesh - 462023",
+    "shipping_address": "Warehouse 6, Mandideep Phase II\nRaisen, Madhya Pradesh - 462046",
+    "gstin": "23AABFV2109Z1Z5",
+    "pan": "AABFV2109Z",
+    "state": "Madhya Pradesh",
+    "state_code": "23",
+    "email": "ap@vindhya-labs.example.com",
+    "phone": "+91-90000-02102"
+  },
+  "line_items": [
+    {
+      "sr_no": 1,
+      "description": "SS-316L Purified Water Storage Tank 1000L\nElectropolished internal finish with spray ball",
+      "hsn_sac": "73090090",
+      "quantity": 1,
+      "unit": "NOS",
+      "rate": 82000.0,
+      "discount": 1500.0,
+      "taxable_value": 80500.0,
+      "tax_rate": 18.0,
+      "cgst": 7245.0,
+      "sgst": 7245.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 94990.0
+    },
+    {
+      "sr_no": 2,
+      "description": "Sanitary Pressure Transmitter 0-10 Bar\n4-20mA HART protocol",
+      "hsn_sac": "90262000",
+      "quantity": 4,
+      "unit": "NOS",
+      "rate": 11500.0,
+      "discount": 0.0,
+      "taxable_value": 46000.0,
+      "tax_rate": 18.0,
+      "cgst": 4140.0,
+      "sgst": 4140.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 54280.0
+    },
+    {
+      "sr_no": 3,
+      "description": "Membrane Cartridge Filter 0.22 Micron 10-Inch",
+      "hsn_sac": "84219990",
+      "quantity": 12,
+      "unit": "PCS",
+      "rate": 2400.0,
+      "discount": 400.0,
+      "taxable_value": 28400.0,
+      "tax_rate": 18.0,
+      "cgst": 2556.0,
+      "sgst": 2556.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 33512.0
+    },
+    {
+      "sr_no": 4,
+      "description": "प्रयोगशाला आटोक्लेव स्टरलाइज़र (क्षमता 75 लीटर)\nडिजिटल टाइमर एवं सुरक्षा वाल्व सहित",
+      "hsn_sac": "84192090",
+      "quantity": 1,
+      "unit": "नग",
+      "rate": 54000.0,
+      "discount": 1000.0,
+      "taxable_value": 53000.0,
+      "tax_rate": 18.0,
+      "cgst": 4770.0,
+      "sgst": 4770.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 62540.0
+    },
+    {
+      "sr_no": 5,
+      "description": "डिजिटल विश्लेषणात्मक तराजू (0.1 मिग्रा सटीकता)",
+      "hsn_sac": "90160010",
+      "quantity": 2,
+      "unit": "नग",
+      "rate": 18500.0,
+      "discount": 0.0,
+      "taxable_value": 37000.0,
+      "tax_rate": 18.0,
+      "cgst": 3330.0,
+      "sgst": 3330.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 43660.0
+    },
+    {
+      "sr_no": 6,
+      "description": "रासायनिक सुरक्षा चश्मा एवं मास्क सेट (10 का पैक)",
+      "hsn_sac": "90049090",
+      "quantity": 8,
+      "unit": "पैक",
+      "rate": 950.0,
+      "discount": 0.0,
+      "taxable_value": 7600.0,
+      "tax_rate": 12.0,
+      "cgst": 456.0,
+      "sgst": 456.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 8512.0
+    }
+  ],
+  "tax_details": {
+    "tax_mode": "CGST_SGST",
+    "cgst_total": 22497.0,
+    "sgst_total": 22497.0,
+    "igst_total": null,
+    "cess_total": null,
+    "total_tax": 44994.0
+  },
+  "totals": {
+    "currency": "INR",
+    "subtotal": 255400.0,
+    "total_taxable_value": 252500.0,
+    "other_charges": 350.0,
+    "pre_rounding_total": 297844.0,
+    "round_off": 0.0,
+    "grand_total": 297844.0,
+    "amount_in_words": {
+      "en": "Rupees Two Lakh Ninety Seven Thousand Eight Hundred Forty Four Only",
+      "hi": "रुपये दो लाख सत्तानवे हज़ार आठ सौ चवालीस मात्र"
+    }
+  },
+  "additional_information": {
+    "bank_name": "Example Malwa Test Bank",
+    "account_number": "0002100210002109",
+    "ifsc": "EXMP0002109",
+    "upi_id": "malwa.test@exampleupi",
+    "payment_terms": "Net 30 days from invoice date.",
+    "notes": "ગુજરાતી નોંધ (Scanned Page 5): ફાર્માસ્યુટિકલ સાધનો સાથે કેલિબ્રેશન પ્રમાણપત્ર આપવું જરૂરી છે. આ કાલ્પનિક પરીક્ષણ બિલ છે.",
+    "authorized_signatory": "અધિકૃત સહી / Authorized Signatory - Malwa Pharma (Fictional)"
+  },
+  "expected_edge_cases": [
+    "Hybrid PDF (P1,2,4 digital; P3,5 scanned 300 DPI)",
+    "English + Hindi + Gujarati",
+    "Intra-state MP (23) CGST+SGST"
+  ],
+  "validation_notes": [
+    "Group D variation 3/3 modeled on INV-07."
+  ],
+  "field_locations": {
+    "coordinate_system": "normalized_0_to_1_top_left",
+    "page_indexing": "1-based",
+    "box_scope": "value_only",
+    "rotated_page_handling": "Displayed coordinate space (post-/Rotate transformation).",
+    "fields": {
+      "invoice_metadata.invoice_number": [
+        {
+          "page": 3,
+          "bbox_normalized": [
+            0.1236,
+            0.0746,
+            0.2304,
+            0.0835
+          ],
+          "source": "pre_raster_300dpi_verified"
+        },
+        {
+          "page": 5,
+          "bbox_normalized": [
+            0.2581,
+            0.0856,
+            0.3817,
+            0.0957
+          ],
+          "source": "pre_raster_300dpi_verified"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8152,
+            0.0551,
+            0.9315,
+            0.0646
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.61,
+            0.1559,
+            0.7353,
+            0.1664
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.1348,
+            0.0504,
+            0.2416,
+            0.0594
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "seller.gstin": [
+        {
+          "page": 5,
+          "bbox_normalized": [
+            0.2407,
+            0.1251,
+            0.3745,
+            0.1356
+          ],
+          "source": "pre_raster_300dpi_verified"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.123,
+            0.2027,
+            0.2569,
+            0.2132
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "seller.name": [
+        {
+          "page": 5,
+          "bbox_normalized": [
+            0.2282,
+            0.1083,
+            0.5757,
+            0.1187
+          ],
+          "source": "pre_raster_300dpi_verified"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0571,
+            0.0789,
+            0.3928,
+            0.089
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.1559,
+            0.4443,
+            0.1664
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.6328,
+            0.2795,
+            0.929,
+            0.2884
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.grand_total": [
+        {
+          "page": 5,
+          "bbox_normalized": [
+            0.2373,
+            0.1676,
+            0.3169,
+            0.1781
+          ],
+          "source": "pre_raster_300dpi_verified"
+        },
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8415,
+            0.2167,
+            0.9328,
+            0.2286
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "invoice_metadata.invoice_date": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8552,
+            0.0766,
+            0.9429,
+            0.0871
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.6197,
+            0.1721,
+            0.7073,
+            0.1826
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "invoice_metadata.due_date": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8564,
+            0.0928,
+            0.9429,
+            0.1033
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "invoice_metadata.po_number": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.6129,
+            0.1883,
+            0.7377,
+            0.1988
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "seller.pan": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.3192,
+            0.2027,
+            0.4108,
+            0.2132
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "seller.email": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1185,
+            0.2352,
+            0.3604,
+            0.2456
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "seller.phone": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.2496,
+            0.1892,
+            0.26
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "buyer.gstin": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.123,
+            0.3577,
+            0.2526,
+            0.3682
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "buyer.pan": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1086,
+            0.3739,
+            0.1959,
+            0.3844
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "buyer.email": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1185,
+            0.4064,
+            0.3338,
+            0.4168
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "buyer.phone": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.4208,
+            0.1892,
+            0.4312
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "buyer.name": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.3109,
+            0.3726,
+            0.3214
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.5189,
+            0.3109,
+            0.8217,
+            0.3214
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "invoice_metadata.place_of_supply": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.6381,
+            0.2045,
+            0.784,
+            0.215
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1164,
+            0.219,
+            0.2624,
+            0.2294
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.6381,
+            0.3577,
+            0.784,
+            0.3682
+          ],
+          "source": "native_pdf_text"
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1164,
+            0.3902,
+            0.2624,
+            0.4006
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "additional_information.account_number": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.1327,
+            0.202,
+            0.268,
+            0.2125
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "additional_information.ifsc": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.1092,
+            0.2182,
+            0.2076,
+            0.2287
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "additional_information.upi_id": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.1245,
+            0.2345,
+            0.295,
+            0.2449
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "additional_information.bank_name": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.1155,
+            0.1858,
+            0.2948,
+            0.1963
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.amount_in_words": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.0949,
+            0.1278,
+            0.361,
+            0.1382
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.subtotal": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8533,
+            0.0806,
+            0.9328,
+            0.0911
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.total_taxable_value": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8533,
+            0.1031,
+            0.9328,
+            0.1135
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "tax_details.cgst_total": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8657,
+            0.1255,
+            0.9328,
+            0.136
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "tax_details.sgst_total": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8657,
+            0.148,
+            0.9328,
+            0.1584
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.other_charges": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.8865,
+            0.1704,
+            0.9328,
+            0.1808
+          ],
+          "source": "native_pdf_text"
+        }
+      ],
+      "totals.round_off": [
+        {
+          "page": 4,
+          "bbox_normalized": [
+            0.9035,
+            0.1928,
+            0.9328,
+            0.2033
+          ],
+          "source": "native_pdf_text"
+        }
+      ]
+    },
+    "line_items": [
+      {
+        "sr_no": 1,
+        "page": 2,
+        "source": "native_pdf_text",
+        "fields": {
+          "hsn_sac": [
+            0.2962,
+            0.1104,
+            0.3592,
+            0.1202
+          ],
+          "quantity": [
+            0.39,
+            0.1104,
+            0.3978,
+            0.1202
+          ],
+          "unit": [
+            0.4121,
+            0.1104,
+            0.4409,
+            0.1202
+          ],
+          "rate": [
+            0.4552,
+            0.1104,
+            0.5177,
+            0.1202
+          ],
+          "discount": [
+            0.5316,
+            0.1104,
+            0.5863,
+            0.1202
+          ],
+          "taxable_value": [
+            0.6109,
+            0.1104,
+            0.6735,
+            0.1202
+          ],
+          "tax_rate": [
+            0.6907,
+            0.1104,
+            0.7179,
+            0.1202
+          ],
+          "cgst": [
+            0.7353,
+            0.1104,
+            0.7899,
+            0.1202
+          ],
+          "sgst": [
+            0.8038,
+            0.1104,
+            0.8584,
+            0.1202
+          ],
+          "total_amount": [
+            0.8723,
+            0.1104,
+            0.9353,
+            0.1202
+          ]
+        }
+      },
+      {
+        "sr_no": 2,
+        "page": 2,
+        "source": "native_pdf_text",
+        "fields": {
+          "hsn_sac": [
+            0.2962,
+            0.174,
+            0.3592,
+            0.1837
+          ],
+          "quantity": [
+            0.39,
+            0.174,
+            0.3978,
+            0.1837
+          ],
+          "unit": [
+            0.4121,
+            0.174,
+            0.4409,
+            0.1837
+          ],
+          "rate": [
+            0.4552,
+            0.174,
+            0.5177,
+            0.1837
+          ],
+          "discount": [
+            0.5589,
+            0.174,
+            0.5863,
+            0.1837
+          ],
+          "taxable_value": [
+            0.6109,
+            0.174,
+            0.6735,
+            0.1837
+          ],
+          "tax_rate": [
+            0.6907,
+            0.174,
+            0.7179,
+            0.1837
+          ],
+          "cgst": [
+            0.7353,
+            0.174,
+            0.7899,
+            0.1837
+          ],
+          "sgst": [
+            0.8038,
+            0.174,
+            0.8584,
+            0.1837
+          ],
+          "total_amount": [
+            0.8723,
+            0.174,
+            0.9353,
+            0.1837
+          ]
+        }
+      },
+      {
+        "sr_no": 3,
+        "page": 2,
+        "source": "native_pdf_text",
+        "fields": {
+          "hsn_sac": [
+            0.2962,
+            0.2241,
+            0.3592,
+            0.2338
+          ],
+          "quantity": [
+            0.3821,
+            0.2241,
+            0.3978,
+            0.2338
+          ],
+          "unit": [
+            0.4142,
+            0.2241,
+            0.4388,
+            0.2338
+          ],
+          "rate": [
+            0.4631,
+            0.2241,
+            0.5177,
+            0.2338
+          ],
+          "discount": [
+            0.5432,
+            0.2241,
+            0.5863,
+            0.2338
+          ],
+          "taxable_value": [
+            0.6109,
+            0.2241,
+            0.6735,
+            0.2338
+          ],
+          "tax_rate": [
+            0.6907,
+            0.2241,
+            0.7179,
+            0.2338
+          ],
+          "cgst": [
+            0.7353,
+            0.2241,
+            0.7899,
+            0.2338
+          ],
+          "sgst": [
+            0.8038,
+            0.2241,
+            0.8584,
+            0.2338
+          ],
+          "total_amount": [
+            0.8723,
+            0.2241,
+            0.9353,
+            0.2338
+          ]
+        }
+      },
+      {
+        "sr_no": 4,
+        "page": 3,
+        "source": "pre_raster_300dpi_verified",
+        "fields": {
+          "hsn_sac": [
+            0.2734,
+            0.1365,
+            0.3365,
+            0.1462
+          ],
+          "quantity": [
+            0.3677,
+            0.1365,
+            0.3756,
+            0.1462
+          ],
+          "unit": [
+            0.3966,
+            0.1376,
+            0.412,
+            0.1473
+          ],
+          "rate": [
+            0.433,
+            0.1365,
+            0.4955,
+            0.1462
+          ],
+          "discount": [
+            0.5094,
+            0.1365,
+            0.564,
+            0.1462
+          ],
+          "taxable_value": [
+            0.6074,
+            0.1365,
+            0.6699,
+            0.1462
+          ],
+          "tax_rate": [
+            0.6852,
+            0.1365,
+            0.7124,
+            0.1462
+          ],
+          "cgst": [
+            0.7279,
+            0.1365,
+            0.7826,
+            0.1462
+          ],
+          "sgst": [
+            0.7964,
+            0.1365,
+            0.8511,
+            0.1462
+          ],
+          "total_amount": [
+            0.8723,
+            0.1365,
+            0.9353,
+            0.1462
+          ]
+        }
+      },
+      {
+        "sr_no": 5,
+        "page": 3,
+        "source": "pre_raster_300dpi_verified",
+        "fields": {
+          "hsn_sac": [
+            0.2734,
+            0.2048,
+            0.3365,
+            0.2145
+          ],
+          "quantity": [
+            0.3677,
+            0.2048,
+            0.3756,
+            0.2145
+          ],
+          "unit": [
+            0.3966,
+            0.2059,
+            0.412,
+            0.2157
+          ],
+          "rate": [
+            0.433,
+            0.2048,
+            0.4955,
+            0.2145
+          ],
+          "discount": [
+            0.5367,
+            0.2048,
+            0.564,
+            0.2145
+          ],
+          "taxable_value": [
+            0.6074,
+            0.2048,
+            0.6699,
+            0.2145
+          ],
+          "tax_rate": [
+            0.6852,
+            0.2048,
+            0.7124,
+            0.2145
+          ],
+          "cgst": [
+            0.7279,
+            0.2048,
+            0.7826,
+            0.2145
+          ],
+          "sgst": [
+            0.7964,
+            0.2048,
+            0.8511,
+            0.2145
+          ],
+          "total_amount": [
+            0.8723,
+            0.2048,
+            0.9353,
+            0.2145
+          ]
+        }
+      },
+      {
+        "sr_no": 6,
+        "page": 3,
+        "source": "pre_raster_300dpi_verified",
+        "fields": {
+          "hsn_sac": [
+            0.2734,
+            0.2434,
+            0.3365,
+            0.2532
+          ],
+          "quantity": [
+            0.3677,
+            0.2434,
+            0.3756,
+            0.2532
+          ],
+          "unit": [
+            0.3951,
+            0.2446,
+            0.4135,
+            0.2543
+          ],
+          "rate": [
+            0.4524,
+            0.2434,
+            0.4955,
+            0.2532
+          ],
+          "discount": [
+            0.5367,
+            0.2434,
+            0.564,
+            0.2532
+          ],
+          "taxable_value": [
+            0.6153,
+            0.2434,
+            0.6699,
+            0.2532
+          ],
+          "tax_rate": [
+            0.6852,
+            0.2434,
+            0.7124,
+            0.2532
+          ],
+          "cgst": [
+            0.7395,
+            0.2434,
+            0.7826,
+            0.2532
+          ],
+          "sgst": [
+            0.808,
+            0.2434,
+            0.8511,
+            0.2532
+          ],
+          "total_amount": [
+            0.8802,
+            0.2434,
+            0.9353,
+            0.2532
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "dataset_version": "2.0.0",
+  "disclaimer": "All companies, GSTINs, PANs, addresses, bank accounts, and contact details are 100% fictional and synthetic, intended exclusively for software testing.",
+  "total_invoice_count": 12,
+  "total_page_count": 42,
+  "invoices": [
+    {
+      "document_id": "INV-10",
+      "reference_id": "INV-01",
+      "filename": "invoices/INV-10_english_digital.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Separate billing and shipping addresses",
+        "Line-item discounts",
+        "Indian comma-formatted currency values"
+      ],
+      "ground_truth_filename": "ground_truth/INV-10.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-11",
+      "reference_id": "INV-01",
+      "filename": "invoices/INV-11_english_digital.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Inter-state IGST supply",
+        "Separate billing and shipping addresses",
+        "5 line items"
+      ],
+      "ground_truth_filename": "ground_truth/INV-11.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-12",
+      "reference_id": "INV-01",
+      "filename": "invoices/INV-12_english_digital.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Separate billing and shipping addresses",
+        "3 line items",
+        "Intra-state CGST+SGST"
+      ],
+      "ground_truth_filename": "ground_truth/INV-12.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-13",
+      "reference_id": "INV-09",
+      "filename": "invoices/INV-13_rounding_test.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Non-zero positive round-off",
+        "Pre-rounding total displayed",
+        "Other charges included"
+      ],
+      "ground_truth_filename": "ground_truth/INV-13.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-14",
+      "reference_id": "INV-09",
+      "filename": "invoices/INV-14_rounding_test.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Non-zero negative round-off",
+        "Pre-rounding total displayed",
+        "Decimal unit rates"
+      ],
+      "ground_truth_filename": "ground_truth/INV-14.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-15",
+      "reference_id": "INV-09",
+      "filename": "invoices/INV-15_rounding_test.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Inter-state IGST",
+        "Non-zero round-off",
+        "Decimal other charges (275.50)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-15.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-16",
+      "reference_id": "INV-08",
+      "filename": "invoices/INV-16_complex_multipage.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "14 line items",
+        "Landscape Page 3",
+        "90-deg rotated Page 4",
+        "Semantic collisions (27, 18.00)",
+        "3 date formats"
+      ],
+      "ground_truth_filename": "ground_truth/INV-16.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-17",
+      "reference_id": "INV-08",
+      "filename": "invoices/INV-17_complex_multipage.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "Inter-state IGST",
+        "13 line items",
+        "Landscape Page 3",
+        "90-deg rotated Page 4",
+        "Semantic collisions (33, 12.00)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-17.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-18",
+      "reference_id": "INV-08",
+      "filename": "invoices/INV-18_complex_multipage.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "12 line items",
+        "Landscape Page 3",
+        "90-deg rotated Page 4",
+        "Semantic collisions (24, 28.00)",
+        "3 date formats"
+      ],
+      "ground_truth_filename": "ground_truth/INV-18.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-19",
+      "reference_id": "INV-07",
+      "filename": "invoices/INV-19_multilingual_hybrid.pdf",
+      "document_type": "hybrid",
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "Hybrid PDF (P1,2,4 digital; P3,5 scanned 300 DPI)",
+        "English + Hindi + Gujarati",
+        "Mixed date format"
+      ],
+      "ground_truth_filename": "ground_truth/INV-19.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-20",
+      "reference_id": "INV-07",
+      "filename": "invoices/INV-20_multilingual_hybrid.pdf",
+      "document_type": "hybrid",
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "Hybrid PDF (P1,2,4 digital; P3,5 scanned 300 DPI)",
+        "Inter-state IGST (09 -> 24)",
+        "English + Hindi + Gujarati"
+      ],
+      "ground_truth_filename": "ground_truth/INV-20.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-21",
+      "reference_id": "INV-07",
+      "filename": "invoices/INV-21_multilingual_hybrid.pdf",
+      "document_type": "hybrid",
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "Hybrid PDF (P1,2,4 digital; P3,5 scanned 300 DPI)",
+        "English + Hindi + Gujarati",
+        "Intra-state MP (23) CGST+SGST"
+      ],
+      "ground_truth_filename": "ground_truth/INV-21.json",
+      "validation_status": "validated"
+    }
+  ]
+}
