@@ -51,8 +51,9 @@ Local frontend env (`frontend/.env`): `VITE_API_BASE_URL=/api` (optional; Vite p
 
 ## Render backend
 
-Blueprint: `render.yaml` (root). Service: `invoice-extractor-api`, Docker runtime,
-free plan, health check `/api/health`.
+Blueprint: `render.yaml` (root). Deployed service: `invoice-extractor-api`
+(`srv-dc4q123l550s73a9mk2g`), Docker runtime, free plan, health check `/api/health`.
+Live URL: `https://invoice-extractor-api-3i3f.onrender.com`.
 
 Build: root `Dockerfile` (`python:3.12-slim`, `tesseract-ocr` + `tesseract-ocr-all`,
 `pip install -r requirements.txt`, then `python verify_runtime.py`).
@@ -95,8 +96,15 @@ restarts or redeploys.
   (must include `/api`; must not contain secrets).
 
 `frontend/vercel.json` records the build settings. No client-side router is used,
-so refresh/direct navigation serves `index.html` normally. Redeploy from the
-Vercel dashboard after pushing changes or changing env vars.
+so refresh/direct navigation serves `index.html` normally. The existing project
+`prasadpaigude/frontend` has Vite Root Directory `frontend`, SSO protection
+disabled for public access, and its production URL is
+`https://frontend-seven-theta-mzkz40z8gx.vercel.app`. Redeploy from the Vercel
+dashboard after pushing changes or changing env vars; CLI deploys must run from
+the repository root with `-p frontend` because the project root directory is
+already set to `frontend`.
+
+Deployment protection must remain off for public reviewer access.
 
 ## Public access safeguards (verified)
 
@@ -136,5 +144,16 @@ npm --prefix frontend run build
 python verify_runtime.py
 ```
 
-Deployment itself must be verified manually in Render/Vercel dashboards; this
-document does not claim a live deployment succeeded.
+## Verified live smoke tests
+
+- Render `/api/health` returned HTTP 200 with the expected JSON.
+- CORS response allowed the Vercel production origin explicitly.
+- Live upload → extract → results → file workflow on INV-01 returned 200 at every
+  step, with 4 line items, grounding present and byte-identical PDF retrieval.
+- The Vercel production bundle contains the Render API base URL.
+- Browser test: public page loaded, uploaded INV-01, ran Gemini extraction,
+  rendered the extraction panel with grounding statuses, and clicking a matched
+  field produced a visible PDF bounding box; browser console errors: 0.
+
+These verification steps consumed one live Gemini inference on a development
+document. No held-out invoice was used for tuning.
