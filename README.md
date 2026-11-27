@@ -9,12 +9,15 @@ AI-powered invoice information extraction system (MVP, developed in phases).
   unified word representation with normalized bounding boxes.
 - **Phase 3:** Explicit Gemini-powered semantic extraction with structured
   output, Pydantic validation, ground-truth mapping and held-out evaluation.
-- **Phase 4 (current):** Deterministic field-to-source matching and grounded
-  bounding boxes, with automatic grounding after successful extraction.
+- **Phase 4:** Deterministic field-to-source matching and grounded bounding
+  boxes, with automatic grounding after successful extraction.
+- **Phase 6 (current):** Evidence-driven extraction-quality remediation:
+  evaluator v2 (raw/normalized metrics, three annotation states), prompt v2
+  (OCR uncertainty markers + field guidance), conservative identifier handling.
 
-**Not implemented:** frontend highlighting and the React frontend (Phase 5),
-plus the unresolved Phase 3 quality remediation work documented in
-`docs/extraction_quality_backlog.md`.
+Phase 5 frontend work is running in parallel and is protected. No frontend file
+or API response contract was changed in Phase 6. Remaining quality defects are
+tracked in `docs/extraction_quality_backlog.md` with raw and normalized results.
 
 ## Prerequisites
 
@@ -175,12 +178,15 @@ Dataset: `test_data_v1.1/` (9 fictional PDFs, 25 pages, 9 GT JSONs, 50 line item
   INV-07 (hybrid), INV-08 (complex digital).
 - Automated pytest never calls Gemini; all service/endpoint tests use mocked
   structured responses.
-- Live inference is limited to the three held-out documents, collected by
-  `collect_heldout_predictions.py`, then scored by `evaluate_heldout.py`.
-- Metrics report explicit denominators: exact matches over non-null expected
-  invoice fields, correct nulls over expected-null fields, row-exact and
-  field-exact line-item matches keyed by `sr_no`, and decimal-exact monetary
-  matches. Results are in `backend/.eval/` (gitignored).
+- Live inference is bounded: development predictions via
+  `collect_dev_predictions.py` (6 documents), and one final held-out run via
+  `collect_heldout_predictions.py` (3 documents), scored by `evaluate_heldout.py`.
+- **Evaluator v2** reads raw GT keys and distinguishes expected-present,
+  explicitly-null and schema-absent fields; schema-absent fields are excluded
+  from denominators. It reports raw exact and field-specific normalized exact
+  metrics separately. Free text (descriptions, addresses, names, notes) uses
+  Unicode/whitespace normalization; identifiers and monetary values do not get
+  character substitution. Results are in `backend/.eval/` (gitignored).
 - **Grounding evaluation:** `evaluate_grounding.py` uses ground-truth *values* as
   oracle semantic fields on development documents INV-01/02/03/04/09, which have
   verified digital-page boxes, and measures IoU against the annotated boxes.
@@ -194,16 +200,20 @@ Dataset: `test_data_v1.1/` (9 fictional PDFs, 25 pages, 9 GT JSONs, 50 line item
 
 ## Known quality issues
 
-Phase 3 extraction defects remain open and are tracked in
-`docs/extraction_quality_backlog.md`: line-item row accuracy, invoice-field
-accuracy, an evaluator denominator issue for `totals.total_tax`, and a preserved
-100% monetary baseline. Phase 4 does not fix these; use grounding evidence to
-diagnose them in a dedicated remediation task.
+Statuses and evidence are in `docs/extraction_quality_backlog.md`. Phase 6
+verified-fixed the missing-field denominator (9/9 held-out, 26/26 development),
+preserved the 100% monetary baseline (120/120 held-out), and partially fixed
+invoice-field accuracy (107/134 raw, 110/134 normalized held-out) and line-item
+accuracy (196/216 raw, 205/216 normalized). Raw complete-row accuracy remains
+9/24 (37.5%); normalized complete-row accuracy is 17/24 (70.83%). Indic/Gujarati
+free text and scanned identifiers remain unresolved. A rejected prompt v3 was
+reverted using development evidence before held-out validation.
 
 ## Known limitations
 
 - OCR noise and Indic/Gujarati recognition quality affect scanned inputs.
-- Gemini may still miss or misread fields; no source grounding is applied yet.
+- Gemini may still miss or misread fields; Phase 4 source grounding reports
+  evidence but does not prove semantic correctness.
 - `reverse_charge` normalization is conservative and can remain `None`.
 - Free-tier numeric quotas and per-key access are not statically guaranteed.
 - Scanned-page bounding-box ground truth is absent from the dataset.
