@@ -252,6 +252,14 @@ accuracy (196/216 raw, 205/216 normalized). Raw complete-row accuracy remains
 free text and scanned identifiers remain unresolved. A rejected prompt v3 was
 reverted using development evidence before held-out validation.
 
+## Reliability and resource policy
+
+PDF/OCR work is executed with `starlette.concurrency.run_in_threadpool`, so the single Uvicorn event loop stays free for `/api/health` and other lightweight requests. Heavy uploads share one process-local `anyio.Semaphore`; excess uploads receive HTTP 503 `upload_busy` with `Retry-After: 5`. This is best-effort and process-local, not distributed protection.
+
+Tesseract has an explicit `OCR_TIMEOUT_SECONDS=120` subprocess timeout; timeouts become structured `OCRProcessingError` responses and never produce partial successful results. Before OCR begins, each upload is preflighted for the number of pages needing OCR; `MAX_OCR_PAGES_PER_UPLOAD=4` rejects heavier documents with HTTP 413 `ocr_workload_exceeded` without skipping any scanned page. A 30-page **digital** PDF is still allowed; a 30-page **scanned** PDF is not. The cap is conservative: local peak RSS was 172 MB for 2 scanned pages and 203 MB for 4 scanned pages, against roughly 512 MB on Render. OCR DPI and language support are unchanged. `OMP_THREAD_LIMIT=1` bounds Tesseract threading in the container.
+
+Gemini inference is also offloaded to a worker thread; provider 503s remain mapped to structured errors, and extraction remains idempotent.
+
 ## Known limitations
 
 - OCR noise and Indic/Gujarati recognition quality affect scanned inputs.
@@ -260,6 +268,8 @@ reverted using development evidence before held-out validation.
 - `reverse_charge` normalization is conservative and can remain `None`.
 - Free-tier numeric quotas and per-key access are not statically guaranteed.
 - Scanned-page bounding-box ground truth is absent from the dataset.
+- Scanned PDFs needing more than 4 OCR pages are rejected on the free instance; extraction quality is not reduced, but heavy scanned documents are unsupported there.
+- Public extraction can still fail when Gemini returns 503; that is an external provider failure, not an application crash.
 
 ## Phase 5 frontend (parallel implementation)
 

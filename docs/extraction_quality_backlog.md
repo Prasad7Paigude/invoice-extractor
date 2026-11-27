@@ -122,3 +122,10 @@ mismatch where no independent evidence exists — intentionally preserved.
 - A prompt v3 candidate was rejected using development evidence and reverted.
 - Remaining defects require a new independent evaluation set before any claim
   of further improvement.
+
+## Reliability remediation note
+
+A later engineering remediation added non-blocking PDF/OCR processing, bounded
+upload concurrency, a Tesseract timeout and a per-upload OCR page cap. It did
+not change prompts, model, schemas, extraction logic or evaluation
+denominators, so none of the extraction-quality issues above are claimed fixed.

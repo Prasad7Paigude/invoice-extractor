@@ -118,12 +118,18 @@ Deployment protection must remain off for public reviewer access.
 - Invoice IDs are 32-character random hex; file download only for registered IDs.
 - Uploaded filenames never become filesystem paths.
 - Temporary storage is capped at 50 documents and stale files are removed on startup.
+- PDF/OCR work runs in a worker thread; `/api/health` stays responsive during uploads.
+- One heavy PDF/OCR upload per process (`MAX_CONCURRENT_OCR_UPLOADS=1`); excess requests get structured 503 `upload_busy` and `Retry-After: 5`.
+- Tesseract subprocess timeout `OCR_TIMEOUT_SECONDS=120`; timeouts are structured `ocr_processing_error` failures, never partial successes.
+- Preflight OCR cap `MAX_OCR_PAGES_PER_UPLOAD=4`; heavier uploads get structured 413 `ocr_workload_exceeded`. Native-only 30-page PDFs remain allowed.
+- `OMP_THREAD_LIMIT=1` bounds Tesseract threading; OCR DPI/languages unchanged.
 
 ## Known limitations
 
 - Invoices are stored only for the lifetime of the Render instance.
 - First request after spin-down may be slow; the UI states this.
-- Gemini free-tier quotas and availability are not guaranteed.
+- Gemini free-tier quotas and availability are not guaranteed; provider 503s may still surface as structured 502 responses.
+- Scanned PDFs needing more than 4 OCR pages are rejected on the free instance. This is a resource trade-off, not an extraction-quality change.
 - Public endpoints are best-effort protected, not authenticated.
 - Extraction is not universally accurate; see `docs/extraction_quality_backlog.md`.
 - No authentication, database, persistent disk, or paid service is used.
