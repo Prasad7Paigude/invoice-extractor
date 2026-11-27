@@ -37,12 +37,23 @@ class DocumentStore:
         self.storage_dir = storage_dir
         self.storage_dir.mkdir(parents=True, exist_ok=True)
         self._documents: dict[str, StoredDocument] = {}
+        # A fresh process (e.g. after a Render restart) owns none of the files
+        # left in ephemeral storage, so remove them at startup.
+        for stale in self.storage_dir.glob("*.pdf"):
+            try:
+                stale.unlink()
+            except OSError:
+                pass
 
     @staticmethod
     def is_valid_document_id(document_id: str) -> bool:
         return bool(_DOCUMENT_ID_PATTERN.fullmatch(document_id))
 
     def save_bytes(self, data: bytes, original_filename: str) -> StoredDocument:
+        # Bound memory and ephemeral disk usage on a long-lived public instance.
+        while len(self._documents) >= max(1, settings.max_stored_documents):
+            oldest = next(iter(self._documents))
+            self.remove(oldest)
         document_id = uuid.uuid4().hex
         path = self.storage_dir / f"{document_id}.pdf"
         try:

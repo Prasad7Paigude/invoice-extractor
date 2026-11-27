@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import APIRouter, File, UploadFile
+from fastapi import APIRouter, File, Request, UploadFile
 from fastapi.responses import FileResponse
 
 from app.core.config import settings
 from app.core.errors import APIError, DocumentNotFoundError, FileTooLargeError, InvalidPDFError
+from app.core.rate_limit import ExtractionSlot, check_extract, check_upload
 from app.schemas.invoice import ExtractionResponse, HealthResponse, UploadResponse
 from app.services import gemini_service, matching_service
 from app.services.pdf_service import process_pdf, validate_upload
@@ -16,6 +17,10 @@ from app.services.storage_service import store
 
 router = APIRouter(prefix=settings.api_prefix, tags=["invoices"])
 logger = logging.getLogger("invoice_extractor.grounding")
+
+
+def _client_identity(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -29,9 +34,10 @@ async def health() -> HealthResponse:
 
 @router.post("/invoices/upload", response_model=UploadResponse)
 async def upload_invoice(
-    file: UploadFile = File(...), ocr_language: str | None = None
+    request: Request, file: UploadFile = File(...), ocr_language: str | None = None
 ) -> UploadResponse:
     """Validate and process an uploaded PDF using native text and OCR as needed."""
+    check_upload(_client_identity(request))
     filename = file.filename or ""
     if not filename.lower().endswith(".pdf"):
         raise InvalidPDFError("Only PDF files are accepted.")
@@ -58,8 +64,11 @@ async def upload_invoice(
 
 
 @router.post("/invoices/{document_id}/extract", response_model=ExtractionResponse)
-async def extract_semantic(document_id: str, model: str | None = None) -> ExtractionResponse:
+async def extract_semantic(
+    document_id: str, request: Request, model: str | None = None
+) -> ExtractionResponse:
     """Run Gemini semantic extraction on an already-uploaded and processed PDF."""
+    check_extract(_client_identity(request))
     document = store.get(document_id)
     if document.result is None:
         raise DocumentNotFoundError("No PDF processing result is available.")
@@ -82,9 +91,10 @@ async def extract_semantic(document_id: str, model: str | None = None) -> Extrac
 
     selected_model = model or settings.gemini_model
     try:
-        extraction = gemini_service.extract_invoice(
-            document.result.pages, document.result.filename, model=selected_model
-        )
+        with ExtractionSlot():
+            extraction = gemini_service.extract_invoice(
+                document.result.pages, document.result.filename, model=selected_model
+            )
     except APIError as exc:
         store.set_extraction_error(document_id, exc.message)
         raise

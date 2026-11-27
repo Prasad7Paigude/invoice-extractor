@@ -98,3 +98,10 @@ class GeminiUpstreamError(APIError):
 class InvalidModelOutputError(APIError):
     status_code = 422
     error_code = "gemini_invalid_output"
+
+
+class RateLimitError(APIError):
+    """Process-local, best-effort abuse protection (not distributed)."""
+
+    status_code = 429
+    error_code = "rate_limit_exceeded"
