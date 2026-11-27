@@ -1,0 +1,633 @@
+{
+  "document_id": "INV-03",
+  "filename": "INV-03_english_marathi.pdf",
+  "language": [
+    "English",
+    "Marathi"
+  ],
+  "document_type": "digital",
+  "page_count": 2,
+  "synthetic_data_disclaimer": "All entities, GSTINs, PANs, addresses, and bank details are fictional and synthetic for software testing only.",
+  "invoice_metadata": {
+    "invoice_number": "MAR/2026-27/0309",
+    "invoice_date": "18/11/2026",
+    "due_date": "03/12/2026",
+    "po_number": "PO-MR-2026-5521",
+    "currency": "INR",
+    "invoice_type": "कर बीजक (Tax Invoice)",
+    "place_of_supply": "महाराष्ट्र / Maharashtra (27)",
+    "reverse_charge": "नाही / No",
+    "po_date": null
+  },
+  "seller": {
+    "name": "शिवनेरी मुद्रण व पॅकेजिंग उद्योग प्रा. लि. (काल्पनिक)",
+    "address": "गट क्र. 82, सातारा रोड औद्योगिक वसाहत\nधनकवडी, पुणे\nमहाराष्ट्र - 411043",
+    "gstin": "27AAAFS0005E1Z1",
+    "pan": "AAAFS0005E",
+    "state": "महाराष्ट्र (Maharashtra)",
+    "state_code": "27",
+    "email": "mahiti@shivneri-fictional.example.in",
+    "phone": "+91-90000-00301"
+  },
+  "buyer": {
+    "name": "कोकण सेंद्रिय अन्न प्रक्रिया सहकारी संस्था (काल्पनिक)",
+    "billing_address": "प्लॉट नं. 12, कुडाळ एमआयडीसी\nसिंधुदुर्ग, महाराष्ट्र - 416520",
+    "shipping_address": "प्लॉट नं. 12, कुडाळ एमआयडीसी\nसिंधुदुर्ग, महाराष्ट्र - 416520",
+    "gstin": "27AABFK0006F1Z9",
+    "pan": null,
+    "state": "महाराष्ट्र (Maharashtra)",
+    "state_code": "27",
+    "email": "kharedi@kokan-organic.example.com",
+    "phone": "+91-90000-00302"
+  },
+  "line_items": [
+    {
+      "sr_no": 1,
+      "description": "लॅमिनेटेड पॅकेजिंग पाऊच (५०० ग्रॅम क्षमतेचे, झिप-लॉकसह)",
+      "hsn_sac": "39232990",
+      "quantity": 5000,
+      "unit": "नग",
+      "rate": 6.5,
+      "discount": 500.0,
+      "taxable_value": 32000.0,
+      "tax_rate": 18.0,
+      "cgst": 2880.0,
+      "sgst": 2880.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 37760.0
+    },
+    {
+      "sr_no": 2,
+      "description": "करुगेटेड कार्डबोर्ड बॉक्स (५-प्लाय, १२ x १० x ८ इंच)",
+      "hsn_sac": "48191010",
+      "quantity": 800,
+      "unit": "नग",
+      "rate": 42.0,
+      "discount": 600.0,
+      "taxable_value": 33000.0,
+      "tax_rate": 12.0,
+      "cgst": 1980.0,
+      "sgst": 1980.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 36960.0
+    },
+    {
+      "sr_no": 3,
+      "description": "वॉटरप्रूफ उत्पाद लेबल स्टिकर्स (मल्टीकलर ऑफसेट छपाई)",
+      "hsn_sac": "48211020",
+      "quantity": 10000,
+      "unit": "नग",
+      "rate": 1.2,
+      "discount": 0.0,
+      "taxable_value": 12000.0,
+      "tax_rate": 18.0,
+      "cgst": 1080.0,
+      "sgst": 1080.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 14160.0
+    },
+    {
+      "sr_no": 4,
+      "description": "फूड-ग्रेड बटर पेपर रॅपिंग शीट्स (१००० शीट्सचा बंडल)",
+      "hsn_sac": "48064000",
+      "quantity": 20,
+      "unit": "बंडल",
+      "rate": 950.0,
+      "discount": 0.0,
+      "taxable_value": 19000.0,
+      "tax_rate": 12.0,
+      "cgst": 1140.0,
+      "sgst": 1140.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 21280.0
+    }
+  ],
+  "tax_details": {
+    "tax_mode": "CGST_SGST",
+    "cgst_total": 7080.0,
+    "sgst_total": 7080.0,
+    "igst_total": null,
+    "cess_total": null,
+    "total_tax": 14160.0
+  },
+  "totals": {
+    "currency": "INR",
+    "subtotal": 97100.0,
+    "total_taxable_value": 96000.0,
+    "other_charges": null,
+    "round_off": 0.0,
+    "grand_total": 110160.0,
+    "amount_in_words": {
+      "mr": "रुपये एक लाख दहा हजार एकशे साठ फक्त"
+    },
+    "pre_rounding_total": 110160.0
+  },
+  "additional_information": {
+    "bank_name": "सॅम्पल महाराष्ट्र टेस्ट बँक",
+    "account_number": "0000300300003003",
+    "ifsc": "EXMP0003003",
+    "upi_id": null,
+    "payment_terms": "बीजक तारखेपासून १५ दिवसांत आरटीजीएस/एनईएफटी द्वारे देयक जमा करावे.",
+    "notes": "हे केवळ सॉफ्टवेअर चाचणीसाठी तयार केलेले काल्पनिक मराठी कर बीजक आहे.",
+    "authorized_signatory": "अधिकृत स्वाक्षरी - शिवनेरी मुद्रण (काल्पनिक)"
+  },
+  "expected_edge_cases": [
+    "Natural Marathi vocabulary (कर बीजक, खरेदीदार, अक्षरी रक्कम, सवलत)",
+    "Marathi amount in words",
+    "Multiple tax rates (12% and 18%)",
+    "Missing optional fields (buyer.pan: null, upi_id: null)"
+  ],
+  "validation_notes": [
+    "Uses natural Marathi terminology distinct from Hindi.",
+    "Intra-state Maharashtra (27) CGST + SGST."
+  ],
+  "field_locations": {
+    "coordinate_system": "normalized_0_to_1_top_left",
+    "page_indexing": "1-based",
+    "box_scope": "value_only",
+    "rotated_page_handling": "Displayed coordinate space (post-/Rotate transformation); top-left origin of displayed page.",
+    "fields": {
+      "invoice_metadata.invoice_number": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8084,
+            0.0551,
+            0.9315,
+            0.0646
+          ]
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.704,
+            0.1577,
+            0.8363,
+            0.1681
+          ]
+        },
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.2149,
+            0.0504,
+            0.3277,
+            0.0594
+          ]
+        }
+      ],
+      "invoice_metadata.invoice_date": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8642,
+            0.0771,
+            0.9429,
+            0.0876
+          ]
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.6557,
+            0.1745,
+            0.7343,
+            0.1849
+          ]
+        }
+      ],
+      "invoice_metadata.due_date": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.8642,
+            0.094,
+            0.9429,
+            0.1044
+          ]
+        }
+      ],
+      "invoice_metadata.po_number": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.7057,
+            0.1913,
+            0.8308,
+            0.2017
+          ]
+        }
+      ],
+      "seller.gstin": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.2299,
+            0.2219,
+            0.3584,
+            0.2324
+          ]
+        }
+      ],
+      "seller.pan": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.2369,
+            0.1559,
+            0.2474
+          ]
+        }
+      ],
+      "seller.email": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1059,
+            0.2699,
+            0.3585,
+            0.2804
+          ]
+        }
+      ],
+      "seller.phone": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.285,
+            0.1892,
+            0.2954
+          ]
+        }
+      ],
+      "buyer.gstin": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.2299,
+            0.3955,
+            0.359,
+            0.406
+          ]
+        }
+      ],
+      "buyer.email": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.1059,
+            0.4291,
+            0.3679,
+            0.4396
+          ]
+        }
+      ],
+      "buyer.phone": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.0697,
+            0.4442,
+            0.1892,
+            0.4546
+          ]
+        }
+      ],
+      "invoice_metadata.place_of_supply": [
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.7547,
+            0.2081,
+            0.9254,
+            0.2197
+          ]
+        },
+        {
+          "page": 1,
+          "bbox_normalized": [
+            0.7547,
+            0.3955,
+            0.9254,
+            0.4072
+          ]
+        }
+      ],
+      "additional_information.account_number": [
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.1327,
+            0.3212,
+            0.268,
+            0.3317
+          ]
+        }
+      ],
+      "additional_information.ifsc": [
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.1092,
+            0.3374,
+            0.2076,
+            0.3479
+          ]
+        }
+      ],
+      "totals.subtotal": [
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.8657,
+            0.226,
+            0.9328,
+            0.2364
+          ]
+        }
+      ],
+      "totals.round_off": [
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.9035,
+            0.319,
+            0.9328,
+            0.3295
+          ]
+        }
+      ],
+      "totals.grand_total": [
+        {
+          "page": 2,
+          "bbox_normalized": [
+            0.8415,
+            0.3435,
+            0.9328,
+            0.3554
+          ]
+        }
+      ]
+    },
+    "line_items": [
+      {
+        "sr_no": 1,
+        "page": 1,
+        "fields": {
+          "hsn_sac": [
+            0.2764,
+            0.5196,
+            0.3394,
+            0.5293
+          ],
+          "quantity": [
+            0.3533,
+            0.5196,
+            0.3848,
+            0.5293
+          ],
+          "rate": [
+            0.4514,
+            0.5196,
+            0.4788,
+            0.5293
+          ],
+          "discount": [
+            0.5077,
+            0.5196,
+            0.5508,
+            0.5293
+          ],
+          "taxable_value": [
+            0.5891,
+            0.5196,
+            0.6516,
+            0.5293
+          ],
+          "tax_rate": [
+            0.6665,
+            0.5196,
+            0.6937,
+            0.5293
+          ],
+          "cgst": [
+            0.7087,
+            0.5196,
+            0.7634,
+            0.5293
+          ],
+          "sgst": [
+            0.7773,
+            0.5196,
+            0.8319,
+            0.5293
+          ],
+          "total_amount": [
+            0.8723,
+            0.5196,
+            0.9353,
+            0.5293
+          ],
+          "unit": [
+            0.4065,
+            0.5207,
+            0.4219,
+            0.5304
+          ]
+        }
+      },
+      {
+        "sr_no": 2,
+        "page": 1,
+        "fields": {
+          "hsn_sac": [
+            0.2764,
+            0.5574,
+            0.3394,
+            0.5671
+          ],
+          "quantity": [
+            0.3612,
+            0.5574,
+            0.3848,
+            0.5671
+          ],
+          "rate": [
+            0.4436,
+            0.5574,
+            0.4788,
+            0.5671
+          ],
+          "discount": [
+            0.5077,
+            0.5574,
+            0.5508,
+            0.5671
+          ],
+          "taxable_value": [
+            0.5891,
+            0.5574,
+            0.6516,
+            0.5671
+          ],
+          "tax_rate": [
+            0.6665,
+            0.5574,
+            0.6937,
+            0.5671
+          ],
+          "cgst": [
+            0.7087,
+            0.5574,
+            0.7634,
+            0.5671
+          ],
+          "sgst": [
+            0.7773,
+            0.5574,
+            0.8319,
+            0.5671
+          ],
+          "total_amount": [
+            0.8723,
+            0.5574,
+            0.9353,
+            0.5671
+          ],
+          "unit": [
+            0.4065,
+            0.5585,
+            0.4219,
+            0.5682
+          ]
+        }
+      },
+      {
+        "sr_no": 3,
+        "page": 2,
+        "fields": {
+          "hsn_sac": [
+            0.2611,
+            0.1123,
+            0.3241,
+            0.1221
+          ],
+          "unit": [
+            0.399,
+            0.1135,
+            0.4144,
+            0.1232
+          ],
+          "rate": [
+            0.4519,
+            0.1123,
+            0.4792,
+            0.1221
+          ],
+          "discount": [
+            0.5239,
+            0.1123,
+            0.5512,
+            0.1221
+          ],
+          "taxable_value": [
+            0.5896,
+            0.1123,
+            0.6521,
+            0.1221
+          ],
+          "tax_rate": [
+            0.6667,
+            0.1123,
+            0.6939,
+            0.1221
+          ],
+          "cgst": [
+            0.7087,
+            0.1123,
+            0.7634,
+            0.1221
+          ],
+          "sgst": [
+            0.7773,
+            0.1123,
+            0.8319,
+            0.1221
+          ],
+          "total_amount": [
+            0.8723,
+            0.1123,
+            0.9353,
+            0.1221
+          ]
+        }
+      },
+      {
+        "sr_no": 4,
+        "page": 2,
+        "fields": {
+          "hsn_sac": [
+            0.2611,
+            0.165,
+            0.3241,
+            0.1747
+          ],
+          "quantity": [
+            0.3616,
+            0.165,
+            0.3774,
+            0.1747
+          ],
+          "rate": [
+            0.4361,
+            0.165,
+            0.4792,
+            0.1747
+          ],
+          "discount": [
+            0.5239,
+            0.165,
+            0.5512,
+            0.1747
+          ],
+          "taxable_value": [
+            0.5896,
+            0.165,
+            0.6521,
+            0.1747
+          ],
+          "tax_rate": [
+            0.6667,
+            0.165,
+            0.6939,
+            0.1747
+          ],
+          "cgst": [
+            0.7087,
+            0.165,
+            0.7634,
+            0.1747
+          ],
+          "sgst": [
+            0.7773,
+            0.165,
+            0.8319,
+            0.1747
+          ],
+          "total_amount": [
+            0.8723,
+            0.165,
+            0.9353,
+            0.1747
+          ]
+        }
+      }
+    ]
+  }
+}

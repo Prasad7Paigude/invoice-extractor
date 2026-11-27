@@ -1,0 +1,157 @@
+{
+  "document_id": "INV-06",
+  "filename": "INV-06_english_marathi_scanned.pdf",
+  "language": [
+    "English",
+    "Marathi"
+  ],
+  "document_type": "scanned",
+  "page_count": 2,
+  "synthetic_data_disclaimer": "All entities, GSTINs, PANs, addresses, and bank details are fictional and synthetic for software testing only.",
+  "invoice_metadata": {
+    "invoice_number": "SCN-MR/2026/0608",
+    "invoice_date": "22/11/2026",
+    "due_date": "07/12/2026",
+    "po_number": "PO-PUNE-2026-6640",
+    "currency": "INR",
+    "invoice_type": "कर बीजक / Tax Invoice",
+    "place_of_supply": "Maharashtra (27)",
+    "reverse_charge": "No",
+    "po_date": null
+  },
+  "seller": {
+    "name": "सह्याद्री वैद्यकीय व प्रयोगशाळा उपकरणे प्रा. लि. (काल्पनिक)",
+    "address": "दुकान क्र. ५, टिळक रोड कमर्शियल सेंटर\nसदाशिव पेठ, पुणे, महाराष्ट्र - ४११०३०",
+    "gstin": "27AAAFS0011L1Z3",
+    "pan": "AAAFS0011L",
+    "state": "महाराष्ट्र (Maharashtra)",
+    "state_code": "27",
+    "email": "bil@sahyadri-med.example.in",
+    "phone": "+91-90000-00601"
+  },
+  "buyer": {
+    "name": "नवजीवन ग्रामीण रुग्णालय व संशोधन केंद्र (काल्पनिक)",
+    "billing_address": "मुख्य इमारत, नगर रोड, अहमदनगर\nमहाराष्ट्र - ४१४००१",
+    "shipping_address": "मुख्य इमारत, नगर रोड, अहमदनगर\nमहाराष्ट्र - ४१४००१",
+    "gstin": "27AABFN0012M1Z1",
+    "pan": "AABFN0012M",
+    "state": "महाराष्ट्र (Maharashtra)",
+    "state_code": "27",
+    "email": "stores@navjeevan-hosp.example.org",
+    "phone": "+91-90000-00602"
+  },
+  "line_items": [
+    {
+      "sr_no": 1,
+      "description": "डिजिटल रक्तदाब तपासणी यंत्र (ऑटोमॅटिक आर्म कफसह)",
+      "hsn_sac": "90189099",
+      "quantity": 12,
+      "unit": "नग",
+      "rate": 2450.0,
+      "discount": 300.0,
+      "taxable_value": 29100.0,
+      "tax_rate": 12.0,
+      "cgst": 1746.0,
+      "sgst": 1746.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 32592.0
+    },
+    {
+      "sr_no": 2,
+      "description": "स्टेनलेस स्टील सर्जिकल इन्स्ट्रुमेंट ट्रे (झाकणासह)",
+      "hsn_sac": "90189029",
+      "quantity": 20,
+      "unit": "नग",
+      "rate": 850.0,
+      "discount": 0.0,
+      "taxable_value": 17000.0,
+      "tax_rate": 12.0,
+      "cgst": 1020.0,
+      "sgst": 1020.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 19040.0
+    },
+    {
+      "sr_no": 3,
+      "description": "प्रयोगशाळा काचेची चाचणी नळी संच (१०० नग प्रति बॉक्स)",
+      "hsn_sac": "70179090",
+      "quantity": 15,
+      "unit": "बॉक्स",
+      "rate": 640.0,
+      "discount": 0.0,
+      "taxable_value": 9600.0,
+      "tax_rate": 18.0,
+      "cgst": 864.0,
+      "sgst": 864.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 11328.0
+    },
+    {
+      "sr_no": 4,
+      "description": "सॅनिटायझेशन अल्कोहोल वाइप्स (२०० वाइप्सचा कॅनिस्टर)",
+      "hsn_sac": "38089400",
+      "quantity": 40,
+      "unit": "डबा",
+      "rate": 320.0,
+      "discount": 200.0,
+      "taxable_value": 12600.0,
+      "tax_rate": 18.0,
+      "cgst": 1134.0,
+      "sgst": 1134.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 14868.0
+    }
+  ],
+  "tax_details": {
+    "tax_mode": "CGST_SGST",
+    "cgst_total": 4764.0,
+    "sgst_total": 4764.0,
+    "igst_total": null,
+    "cess_total": null,
+    "total_tax": 9528.0
+  },
+  "totals": {
+    "currency": "INR",
+    "subtotal": 68800.0,
+    "total_taxable_value": 68300.0,
+    "other_charges": 250.0,
+    "round_off": 0.0,
+    "grand_total": 78078.0,
+    "amount_in_words": {
+      "en": "Rupees Seventy Eight Thousand Seventy Eight Only",
+      "mr": "रुपये अठ्ठ्याहत्तर हजार अठ्ठ्याहत्तर फक्त"
+    },
+    "pre_rounding_total": 78078.0
+  },
+  "additional_information": {
+    "bank_name": "सॅम्पल पुणे टेस्ट बँक",
+    "account_number": "0000600600006006",
+    "ifsc": "EXMP0006006",
+    "upi_id": null,
+    "payment_terms": "माल मिळाल्यापासून १५ दिवसांत देयक पूर्ण करावे.",
+    "notes": "हे स्कॅन केलेले काल्पनिक मराठी कर बीजक केवळ OCR चाचणीसाठी आहे.",
+    "authorized_signatory": "अधिकृत स्वाक्षरी - सह्याद्री वैद्यकीय उपकरणे (काल्पनिक)"
+  },
+  "expected_edge_cases": [
+    "300 DPI scanned image-only PDF with zero selectable text",
+    "Marathi + English OCR challenge",
+    "Multiple tax rates (12% and 18%)",
+    "Other charges (packaging/handling) + round-off"
+  ],
+  "validation_notes": [
+    "Programmatically verified to have zero selectable text.",
+    "Natural Marathi labels and descriptions preserved at 300 DPI."
+  ],
+  "field_locations": {
+    "coordinate_system": "normalized_0_to_1_top_left",
+    "page_indexing": "1-based",
+    "box_scope": "value_only",
+    "note": "Scanned image-only PDF; native PDF text bounding boxes not applicable.",
+    "fields": {},
+    "line_items": []
+  }
+}

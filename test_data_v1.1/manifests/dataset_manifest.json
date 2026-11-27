@@ -1,0 +1,179 @@
+{
+  "dataset_version": "1.1.0",
+  "disclaimer": "All companies, GSTINs, PANs, addresses, bank accounts, and contact details are 100% fictional and synthetic, intended exclusively for software testing.",
+  "total_invoice_count": 9,
+  "total_page_count": 25,
+  "invoices": [
+    {
+      "document_id": "INV-01",
+      "filename": "invoices/INV-01_english_digital.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Separate billing and shipping addresses",
+        "Line-item discounts",
+        "Indian comma-formatted currency values",
+        "Amount in words",
+        "Multiline addresses"
+      ],
+      "ground_truth_filename": "ground_truth/INV-01.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-02",
+      "filename": "invoices/INV-02_english_hindi.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "page_count": 3,
+      "expected_edge_cases": [
+        "Bilingual English metadata with Devanagari Hindi labels and descriptions",
+        "Multiple tax rates (12% and 18%)",
+        "Multiline Hindi addresses and product descriptions",
+        "Amount in words in both Hindi and English",
+        "Tables spanning pages (3-page layout)",
+        "Missing optional field (upi_id: null)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-02.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-03",
+      "filename": "invoices/INV-03_english_marathi.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English",
+        "Marathi"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Natural Marathi vocabulary (कर बीजक, खरेदीदार, अक्षरी रक्कम, सवलत)",
+        "Marathi amount in words",
+        "Multiple tax rates (12% and 18%)",
+        "Missing optional fields (buyer.pan: null, upi_id: null)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-03.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-04",
+      "filename": "invoices/INV-04_english_gujarati.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English",
+        "Gujarati"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Genuine Gujarati Unicode script",
+        "Inter-state supply (Gujarat 24 -> Maharashtra 27) with IGST",
+        "Multiple tax rates (5% and 12%)",
+        "Missing optional field (due_date: null)",
+        "Freight / other charges included before round-off"
+      ],
+      "ground_truth_filename": "ground_truth/INV-04.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-05",
+      "filename": "invoices/INV-05_english_hindi_scanned.pdf",
+      "document_type": "scanned",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "300 DPI scanned image-only PDF with zero selectable text",
+        "Moderate scan artifacts (slight skew, paper grain, contrast)",
+        "Bilingual English + Hindi OCR test",
+        "Multiline Hindi addresses"
+      ],
+      "ground_truth_filename": "ground_truth/INV-05.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-06",
+      "filename": "invoices/INV-06_english_marathi_scanned.pdf",
+      "document_type": "scanned",
+      "languages": [
+        "English",
+        "Marathi"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "300 DPI scanned image-only PDF with zero selectable text",
+        "Marathi + English OCR challenge",
+        "Multiple tax rates (12% and 18%)",
+        "Other charges (packaging/handling) + round-off"
+      ],
+      "ground_truth_filename": "ground_truth/INV-06.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-07",
+      "filename": "invoices/INV-07_multilingual_hybrid.pdf",
+      "document_type": "hybrid",
+      "languages": [
+        "English",
+        "Hindi",
+        "Gujarati"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "Hybrid PDF: Pages 1, 2, 4 contain selectable digital text; Pages 3, 5 are 300 DPI scanned images",
+        "Three languages (English, Hindi, Gujarati) in a single document",
+        "Mixed date format (DD-MMM-YYYY)",
+        "Line-item table split across digital Page 2 and scanned Hindi Page 3"
+      ],
+      "ground_truth_filename": "ground_truth/INV-07.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-08",
+      "filename": "invoices/INV-08_complex_multipage.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 5,
+      "expected_edge_cases": [
+        "14 line items spanning multiple pages",
+        "Multiple tax rates (5%, 12%, 18%, 28%) in one invoice",
+        "Long company names and multiline technical descriptions",
+        "Repeated GSTIN in header, page footers, and tax declaration",
+        "Repeated invoice number in running headers/footers and payment terms",
+        "Multiple date formats (YYYY-MM-DD, DD-MMM-YYYY, DD/MM/YYYY)",
+        "One A4 landscape page (Page 3)",
+        "One 90-degree rotated page (Page 4)",
+        "Repeated values with different semantic meanings: '27' is Maharashtra state code AND Item 1 quantity; '18.00' is GST rate (18%) AND Other Charges (Rs. 18.00)",
+        "Values close to page boundaries in footer",
+        "Different font sizes (7.5pt legal footer to 18pt header)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-08.json",
+      "validation_status": "validated"
+    },
+    {
+      "document_id": "INV-09",
+      "filename": "invoices/INV-09_rounding_test.pdf",
+      "document_type": "digital",
+      "languages": [
+        "English"
+      ],
+      "page_count": 2,
+      "expected_edge_cases": [
+        "Non-zero round-off adjustment (+0.28 INR)",
+        "Pre-rounding total (4,653.72) explicitly displayed",
+        "Decimal unit rates (415.33, 289.50, 177.25)",
+        "Multiple tax rates (5%, 12%, 18%)"
+      ],
+      "ground_truth_filename": "ground_truth/INV-09.json",
+      "validation_status": "validated"
+    }
+  ]
+}

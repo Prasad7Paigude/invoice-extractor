@@ -1,0 +1,64 @@
+{
+  "unchanged_pdfs": [
+    "invoices/INV-01_english_digital.pdf",
+    "invoices/INV-02_english_hindi.pdf",
+    "invoices/INV-03_english_marathi.pdf",
+    "invoices/INV-04_english_gujarati.pdf",
+    "invoices/INV-05_english_hindi_scanned.pdf",
+    "invoices/INV-06_english_marathi_scanned.pdf",
+    "invoices/INV-08_complex_multipage.pdf"
+  ],
+  "modified_pdfs": [
+    "invoices/INV-07_multilingual_hybrid.pdf"
+  ],
+  "added_pdfs": [
+    "invoices/INV-09_rounding_test.pdf"
+  ],
+  "files": {
+    "invoices/INV-01_english_digital.pdf": {
+      "v1_0_sha256": "9d334147ce0c34c6f15cdec947a78456456263e08209f7fca41e75bd6e311840",
+      "v1_1_sha256": "9d334147ce0c34c6f15cdec947a78456456263e08209f7fca41e75bd6e311840",
+      "status": "identical"
+    },
+    "invoices/INV-02_english_hindi.pdf": {
+      "v1_0_sha256": "1cbc5f9d4be1e820286a014dd952786669f9888b6e486be9790b1536f66449b9",
+      "v1_1_sha256": "1cbc5f9d4be1e820286a014dd952786669f9888b6e486be9790b1536f66449b9",
+      "status": "identical"
+    },
+    "invoices/INV-03_english_marathi.pdf": {
+      "v1_0_sha256": "112d50163d85a120db78af4e3a968c8528e842303ef81e7290fe214a9e95396e",
+      "v1_1_sha256": "112d50163d85a120db78af4e3a968c8528e842303ef81e7290fe214a9e95396e",
+      "status": "identical"
+    },
+    "invoices/INV-04_english_gujarati.pdf": {
+      "v1_0_sha256": "36921f67cd641dfe739e2c6053fa2b4c5f1f46895f72c3bf3da644ee69cce9cb",
+      "v1_1_sha256": "36921f67cd641dfe739e2c6053fa2b4c5f1f46895f72c3bf3da644ee69cce9cb",
+      "status": "identical"
+    },
+    "invoices/INV-05_english_hindi_scanned.pdf": {
+      "v1_0_sha256": "5f75ca80937dbfed5c9af42b691521e069fd9413620014c5dccdcce9225a880b",
+      "v1_1_sha256": "5f75ca80937dbfed5c9af42b691521e069fd9413620014c5dccdcce9225a880b",
+      "status": "identical"
+    },
+    "invoices/INV-06_english_marathi_scanned.pdf": {
+      "v1_0_sha256": "fdf9c05fb0149061d50a622302b7128e40986d723af6234b8aaaa17960412d30",
+      "v1_1_sha256": "fdf9c05fb0149061d50a622302b7128e40986d723af6234b8aaaa17960412d30",
+      "status": "identical"
+    },
+    "invoices/INV-07_multilingual_hybrid.pdf": {
+      "v1_0_sha256": "1f07cc59b88f1f64f0c21757c07a3a4d1c50ec8bab93c23275f52a13d7460997",
+      "v1_1_sha256": "eb4bc554d3f51f2c71aedd8dfb0125b7a3cd4e93e5762e1f9ea0281bec361030",
+      "status": "modified"
+    },
+    "invoices/INV-08_complex_multipage.pdf": {
+      "v1_0_sha256": "6084c7765a695c8a39eecf8aa3a1d5c5dff0bfd7fd8732e09661c6026a9a0791",
+      "v1_1_sha256": "6084c7765a695c8a39eecf8aa3a1d5c5dff0bfd7fd8732e09661c6026a9a0791",
+      "status": "identical"
+    },
+    "invoices/INV-09_rounding_test.pdf": {
+      "v1_0_sha256": null,
+      "v1_1_sha256": "a515f45139d29ee17200bdd3d1e41868c1eca1797313532a09d3eec2575f2795",
+      "status": "added"
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "document_id": "INV-05",
+  "filename": "INV-05_english_hindi_scanned.pdf",
+  "language": [
+    "English",
+    "Hindi"
+  ],
+  "document_type": "scanned",
+  "page_count": 2,
+  "synthetic_data_disclaimer": "All entities, GSTINs, PANs, addresses, and bank details are fictional and synthetic for software testing only.",
+  "invoice_metadata": {
+    "invoice_number": "SCN-HI/2026/0501",
+    "invoice_date": "21/11/2026",
+    "due_date": "21/12/2026",
+    "po_number": "PO-DEL-2026-9012",
+    "currency": "INR",
+    "invoice_type": "कर चालान / Tax Invoice",
+    "place_of_supply": "Delhi (07)",
+    "reverse_charge": "No",
+    "po_date": null
+  },
+  "seller": {
+    "name": "इंद्रप्रस्थ इलेक्ट्रिकल एंड केबल्स प्रा. लि. (काल्पनिक)",
+    "address": "बी-44, ओखला इंडस्ट्रियल एस्टेट फेज़-1\nनई दिल्ली - 110020",
+    "gstin": "07AAAFI0009J1Z7",
+    "pan": "AAAFI0009J",
+    "state": "दिल्ली (Delhi)",
+    "state_code": "07",
+    "email": "sales@indraprastha-fictional.example.in",
+    "phone": "+91-90000-00501"
+  },
+  "buyer": {
+    "name": "राजधानी बिल्डर्स एवं इन्फ्रास्ट्रक्चर लि. (काल्पनिक)",
+    "billing_address": "तीसरा तल, नेहरू प्लेस कमर्शियल कॉम्प्लेक्स\nनई दिल्ली - 110019",
+    "shipping_address": "साइट कार्यालय, द्वारका सेक्टर 21\nनई दिल्ली - 110077",
+    "gstin": "07AABFR0010K1Z5",
+    "pan": "AABFR0010K",
+    "state": "दिल्ली (Delhi)",
+    "state_code": "07",
+    "email": "procure@rajdhani-infra.example.com",
+    "phone": "+91-90000-00502"
+  },
+  "line_items": [
+    {
+      "sr_no": 1,
+      "description": "एफआरएलएस कॉपर इलेक्ट्रिकल वायर 2.5 वर्ग मिमी (90 मीटर कॉइल)",
+      "hsn_sac": "85444999",
+      "quantity": 30,
+      "unit": "कॉइल",
+      "rate": 2150.0,
+      "discount": 500.0,
+      "taxable_value": 64000.0,
+      "tax_rate": 18.0,
+      "cgst": 5760.0,
+      "sgst": 5760.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 75520.0
+    },
+    {
+      "sr_no": 2,
+      "description": "एमसीबी डिस्ट्रीब्यूशन बोर्ड 12-वे डबल डोर मेटल बॉडी",
+      "hsn_sac": "85371000",
+      "quantity": 10,
+      "unit": "नग",
+      "rate": 1890.0,
+      "discount": 0.0,
+      "taxable_value": 18900.0,
+      "tax_rate": 18.0,
+      "cgst": 1701.0,
+      "sgst": 1701.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 22302.0
+    },
+    {
+      "sr_no": 3,
+      "description": "एलईडी हाई-बे औद्योगिक लाइट 150 वॉट IP65 वाटरप्रूफ",
+      "hsn_sac": "94054200",
+      "quantity": 16,
+      "unit": "नग",
+      "rate": 3400.0,
+      "discount": 400.0,
+      "taxable_value": 54000.0,
+      "tax_rate": 18.0,
+      "cgst": 4860.0,
+      "sgst": 4860.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 63720.0
+    },
+    {
+      "sr_no": 4,
+      "description": "पीवीसी कंड्यूट पाइप 25 मिमी हैवी गेज (3 मीटर लंबाई)",
+      "hsn_sac": "39172390",
+      "quantity": 120,
+      "unit": "नग",
+      "rate": 115.0,
+      "discount": 0.0,
+      "taxable_value": 13800.0,
+      "tax_rate": 18.0,
+      "cgst": 1242.0,
+      "sgst": 1242.0,
+      "igst": null,
+      "cess": null,
+      "total_amount": 16284.0
+    }
+  ],
+  "tax_details": {
+    "tax_mode": "CGST_SGST",
+    "cgst_total": 13563.0,
+    "sgst_total": 13563.0,
+    "igst_total": null,
+    "cess_total": null,
+    "total_tax": 27126.0
+  },
+  "totals": {
+    "currency": "INR",
+    "subtotal": 151600.0,
+    "total_taxable_value": 150700.0,
+    "other_charges": null,
+    "round_off": 0.0,
+    "grand_total": 177826.0,
+    "amount_in_words": {
+      "en": "Rupees One Lakh Seventy Seven Thousand Eight Hundred Twenty Six Only",
+      "hi": "रुपये एक लाख सतहत्तर हज़ार आठ सौ छब्बीस मात्र"
+    },
+    "pre_rounding_total": 177826.0
+  },
+  "additional_information": {
+    "bank_name": "सैंपल दिल्ली टेस्ट बैंक",
+    "account_number": "0000500500005005",
+    "ifsc": "EXMP0005005",
+    "upi_id": "indraprastha@exampleupi",
+    "payment_terms": "30 दिनों के भीतर चेक या एनईएफटी द्वारा भुगतान।",
+    "notes": "स्कैन किया गया काल्पनिक चालान - केवल OCR परीक्षण हेतु।",
+    "authorized_signatory": "अधिकृत हस्ताक्षरकर्ता - इंद्रप्रस्थ इलेक्ट्रिकल्स (काल्पनिक)"
+  },
+  "expected_edge_cases": [
+    "300 DPI scanned image-only PDF with zero selectable text",
+    "Moderate scan artifacts (slight skew, paper grain, contrast)",
+    "Bilingual English + Hindi OCR test",
+    "Multiline Hindi addresses"
+  ],
+  "validation_notes": [
+    "Programmatically verified to have zero selectable text.",
+    "Rendered at 300 DPI with moderate scan noise while preserving legibility."
+  ],
+  "field_locations": {
+    "coordinate_system": "normalized_0_to_1_top_left",
+    "page_indexing": "1-based",
+    "box_scope": "value_only",
+    "note": "Scanned image-only PDF; native PDF text bounding boxes not applicable.",
+    "fields": {},
+    "line_items": []
+  }
+}

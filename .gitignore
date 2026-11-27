@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.env.local
+
+# Python environments and caches
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.pytest_cache/
+
+# Runtime uploads, evaluation artifacts and generated test fixtures
+backend/.storage/
+backend/.eval/
+backend/tests/fixtures/*.pdf
+backend/tests/fixtures/*.bin
+
+# Frontend build/install artifacts and local env
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env
+frontend/.env.local
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+*.log
