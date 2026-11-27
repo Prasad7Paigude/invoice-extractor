@@ -203,7 +203,7 @@ Unknown document IDs return structured 404 responses. Errors use `{"detail": "..
 - `test_data_v1.1/` is the seen synthetic dataset (9 PDFs) with ground-truth JSON files.
 - `unseen_data/` is a held-out synthetic evaluation set (12 PDFs). Its invoices are structurally related variations of seen references, **not** an independent real-world distribution.
 - No top-level `test_data/` directory exists in the current checkout; the seen dataset is `test_data_v1.1/`.
-- `unseen_data/` is currently untracked in Git. Reviewers must obtain it separately from the project owner if it is absent from their checkout. Do not commit or publish it without approval.
+- `unseen_data/` is included in the repository. It is synthetic/fictional test data only.
 
 Reviewers can use `unseen_data/` to explore the application, but should not treat results as evidence of real-world generalization. Detailed methodology and measured results are in [the benchmark and validation report](docs/benchmark_and_validation_report.md) and [the final validation report](docs/final_validation_report.md).
 
