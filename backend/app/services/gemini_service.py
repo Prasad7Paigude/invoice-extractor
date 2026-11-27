@@ -29,6 +29,7 @@ from app.schemas.extraction import (
 )
 from app.schemas.invoice import PageProcessingResult
 from app.services.gemini_prompt import build_extraction_prompt
+from app.services.identifier_service import correct_identifiers
 
 logger = logging.getLogger("invoice_extractor.gemini")
 
@@ -129,10 +130,12 @@ def extract_invoice(
     extraction.reverse_charge_normalized = normalize_reverse_charge(
         extraction.invoice_metadata.reverse_charge
     )
+    corrections = correct_identifiers(extraction, pages)
     logger.info(
-        "Gemini extraction completed (model=%s, pages=%d, items=%d)",
+        "Gemini extraction completed (model=%s, pages=%d, items=%d, identifier_corrections=%d)",
         selected_model,
         len(pages),
         len(extraction.line_items),
+        corrections,
     )
     return extraction
