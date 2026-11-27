@@ -107,6 +107,12 @@ export default function App() {
         </div>
       </header>
 
+      <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900">
+        Uploaded invoices are processed temporarily and are not stored permanently. They may
+        contain sensitive business information. The free backend can sleep when idle, so the
+        first request after a pause may take longer than usual.
+      </div>
+
       <main className="grid flex-1 grid-cols-1 gap-0 overflow-hidden lg:grid-cols-2">
         <div className="flex flex-col border-r border-slate-200">
           <div className="border-b border-slate-200 bg-white p-3">
