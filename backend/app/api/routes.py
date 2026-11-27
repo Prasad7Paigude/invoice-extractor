@@ -6,10 +6,11 @@ import logging
 
 from fastapi import APIRouter, File, Request, UploadFile
 from fastapi.responses import FileResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
 from app.core.errors import APIError, DocumentNotFoundError, FileTooLargeError, InvalidPDFError
-from app.core.rate_limit import ExtractionSlot, check_extract, check_upload
+from app.core.rate_limit import ExtractionSlot, check_extract, check_upload, upload_slot
 from app.schemas.invoice import ExtractionResponse, HealthResponse, UploadResponse
 from app.services import gemini_service, matching_service
 from app.services.pdf_service import process_pdf, validate_upload
@@ -49,9 +50,16 @@ async def upload_invoice(
 
     document = store.save_bytes(data, filename)
     try:
-        result = process_pdf(
-            document.document_id, document.path, filename, ocr_language=ocr_language
-        )
+        # CPU-bound PDF/OCR work runs on a worker thread so /api/health stays
+        # responsive. The process-local slot is non-blocking on the event loop.
+        async with upload_slot():
+            result = await run_in_threadpool(
+                process_pdf,
+                document.document_id,
+                document.path,
+                filename,
+                ocr_language,
+            )
     except APIError:
         store.remove(document.document_id)
         raise
@@ -77,8 +85,10 @@ async def extract_semantic(
         # inference call. Grounding is computed at most once per document.
         grounding = document.grounding
         if grounding is None and document.result is not None:
-            grounding = matching_service.ground_extraction(
-                document.semantic_extraction, document.result.pages
+            grounding = await run_in_threadpool(
+                matching_service.ground_extraction,
+                document.semantic_extraction,
+                document.result.pages,
             )
             store.set_grounding(document_id, grounding)
         return ExtractionResponse(
@@ -92,8 +102,11 @@ async def extract_semantic(
     selected_model = model or settings.gemini_model
     try:
         with ExtractionSlot():
-            extraction = gemini_service.extract_invoice(
-                document.result.pages, document.result.filename, model=selected_model
+            extraction = await run_in_threadpool(
+                gemini_service.extract_invoice,
+                document.result.pages,
+                document.result.filename,
+                selected_model,
             )
     except APIError as exc:
         store.set_extraction_error(document_id, exc.message)
@@ -104,8 +117,8 @@ async def extract_semantic(
 
     if document.result is not None:
         try:
-            grounding = matching_service.ground_extraction(
-                extraction, document.result.pages
+            grounding = await run_in_threadpool(
+                matching_service.ground_extraction, extraction, document.result.pages
             )
         except Exception:
             logger.exception("Source grounding failed after successful extraction")

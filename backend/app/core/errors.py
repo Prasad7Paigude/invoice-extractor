@@ -13,8 +13,9 @@ class APIError(Exception):
     status_code: int = 500
     error_code: str = "internal_error"
 
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str, headers: dict[str, str] | None = None) -> None:
         self.message = message
+        self.headers = headers or {}
         super().__init__(message)
 
 
@@ -105,3 +106,23 @@ class RateLimitError(APIError):
 
     status_code = 429
     error_code = "rate_limit_exceeded"
+
+
+class OCRWorkloadExceededError(APIError):
+    """Upload needs more OCR pages than the free-instance resource budget allows."""
+
+    status_code = 413
+    error_code = "ocr_workload_exceeded"
+
+
+class UploadBusyError(APIError):
+    """Another heavy PDF/OCR upload already holds the process-local slot."""
+
+    status_code = 503
+    error_code = "upload_busy"
+
+    def __init__(self) -> None:
+        super().__init__(
+            "The service is busy processing another PDF. Please retry shortly.",
+            headers={"Retry-After": "5"},
+        )

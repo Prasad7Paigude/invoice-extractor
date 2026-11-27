@@ -74,6 +74,10 @@ class Settings:
     tessdata_dir: str = os.environ.get("TESSDATA_DIR") or _default_tessdata_dir()
     ocr_language: str = os.environ.get("OCR_LANGUAGE", "eng")
     ocr_dpi: int = _env_int("OCR_DPI", 300)
+    # Bounded Tesseract subprocess duration and per-upload OCR workload.
+    # The cap is deliberately conservative for a ~512 MB free-tier instance.
+    ocr_timeout_seconds: int = _env_int("OCR_TIMEOUT_SECONDS", 120)
+    max_ocr_pages_per_upload: int = _env_int("MAX_OCR_PAGES_PER_UPLOAD", 4)
 
     # Native-text sufficiency: below both thresholds, a page is a candidate for OCR.
     native_text_min_chars: int = _env_int("NATIVE_TEXT_MIN_CHARS", 12)
@@ -97,6 +101,9 @@ class Settings:
     upload_rate_per_minute: int = _env_int("UPLOAD_RATE_PER_MINUTE", 120)
     extract_rate_per_minute: int = _env_int("EXTRACT_RATE_PER_MINUTE", 60)
     max_concurrent_extractions: int = _env_int("MAX_CONCURRENT_EXTRACTIONS", 2)
+    # One heavy PDF/OCR upload at a time per process: the free Render plan is
+    # single-worker with roughly 512 MB RAM, so two concurrent OCR jobs can OOM.
+    max_concurrent_ocr_uploads: int = _env_int("MAX_CONCURRENT_OCR_UPLOADS", 1)
 
     @property
     def max_upload_bytes(self) -> int:

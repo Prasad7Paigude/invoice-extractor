@@ -8,6 +8,7 @@ probabilities. Invalid values (including -1) become ``None``.
 
 from __future__ import annotations
 
+import gc
 import re
 import shutil
 import subprocess
@@ -132,11 +133,17 @@ def extract_words(
             lang=langs,
             config=_ocr_config(),
             output_type=pytesseract.Output.DICT,
+            timeout=settings.ocr_timeout_seconds,
         )
     except Exception as exc:
+        text = str(exc).lower()
+        if "timed out" in text or "timeout" in text:
+            raise OCRProcessingError("OCR processing timed out.") from exc
         raise OCRProcessingError("OCR processing failed.") from exc
     finally:
         del image
+        # Release the large rendered image deterministically on memory-limited hosts.
+        gc.collect()
 
     candidates: list[
         tuple[tuple[int, int, int, int], str, list[float], float | None, int, int, int, int]

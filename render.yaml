@@ -18,3 +18,9 @@ services:
         value: 20
       - key: MAX_PAGES
         value: 30
+      - key: OCR_TIMEOUT_SECONDS
+        value: 120
+      - key: MAX_OCR_PAGES_PER_UPLOAD
+        value: 4
+      - key: MAX_CONCURRENT_OCR_UPLOADS
+        value: 1

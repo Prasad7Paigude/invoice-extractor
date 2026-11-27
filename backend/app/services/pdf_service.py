@@ -25,6 +25,7 @@ from app.core.errors import (
     EmptyPDFError,
     FileTooLargeError,
     InvalidPDFError,
+    OCRWorkloadExceededError,
     PageLimitExceededError,
     PasswordProtectedPDFError,
 )
@@ -98,10 +99,10 @@ def _page_has_images(page: pymupdf.Page) -> bool:
         return False
 
 
-def _needs_ocr(page: pymupdf.Page, text: str, words: list[WordBox]) -> bool:
-    """Decide OCR per page using configurable, conservative thresholds."""
+def _page_needs_ocr_raw(page: pymupdf.Page, text: str, word_count: int) -> bool:
+    """Same conservative decision as _needs_ocr, using raw word counts."""
     if (
-        len(words) >= settings.native_text_min_words
+        word_count >= settings.native_text_min_words
         and len(text.strip()) >= settings.native_text_min_chars
     ):
         return False
@@ -110,6 +111,11 @@ def _needs_ocr(page: pymupdf.Page, text: str, words: list[WordBox]) -> bool:
     if not _page_has_images(page) and text.strip():
         return False
     return True
+
+
+def _needs_ocr(page: pymupdf.Page, text: str, words: list[WordBox]) -> bool:
+    """Decide OCR per page using configurable, conservative thresholds."""
+    return _page_needs_ocr_raw(page, text, len(words))
 
 
 def _average_confidence(words: list[WordBox]) -> float | None:
@@ -142,6 +148,22 @@ def process_pdf(
         if page_count > settings.max_pages:
             raise PageLimitExceededError(
                 f"The PDF exceeds the {settings.max_pages} page limit."
+            )
+
+        # Preflight cheaply: identify pages that will require OCR before any
+        # expensive rendering happens. Native-only 30-page PDFs remain allowed.
+        ocr_page_count = 0
+        for index in range(page_count):
+            page = document[index]
+            ocr_page_count += int(
+                _page_needs_ocr_raw(
+                    page, page.get_text("text") or "", len(page.get_text("words"))
+                )
+            )
+        if ocr_page_count > settings.max_ocr_pages_per_upload:
+            raise OCRWorkloadExceededError(
+                f"This PDF needs {ocr_page_count} OCR pages; the limit is "
+                f"{settings.max_ocr_pages_per_upload} per upload."
             )
 
         pages: list[PageProcessingResult] = []

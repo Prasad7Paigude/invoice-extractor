@@ -9,9 +9,12 @@ from __future__ import annotations
 import threading
 import time
 from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+
+import anyio
 
 from app.core.config import settings
-from app.core.errors import RateLimitError
+from app.core.errors import RateLimitError, UploadBusyError
 
 _lock = threading.Lock()
 _events: dict[tuple[str, str], deque[float]] = defaultdict(deque)
@@ -54,6 +57,32 @@ class ExtractionSlot:
         _extraction_slots.release()
 
 
+_upload_slots: anyio.Semaphore | None = None
+
+
+def _get_upload_semaphore() -> anyio.Semaphore:
+    global _upload_slots
+    if _upload_slots is None:
+        _upload_slots = anyio.Semaphore(max(1, settings.max_concurrent_ocr_uploads))
+    return _upload_slots
+
+
+@asynccontextmanager
+async def upload_slot():
+    """Reserve the single process-local heavy-upload slot without blocking the loop."""
+    semaphore = _get_upload_semaphore()
+    try:
+        semaphore.acquire_nowait()
+    except anyio.WouldBlock as exc:
+        raise UploadBusyError() from exc
+    try:
+        yield
+    finally:
+        semaphore.release()
+
+
 def reset_for_tests() -> None:
     with _lock:
         _events.clear()
+    global _upload_slots
+    _upload_slots = None

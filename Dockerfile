@@ -2,6 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
+    OMP_THREAD_LIMIT=1 \
     PORT=8000
 
 RUN apt-get update \

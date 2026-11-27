@@ -42,6 +42,7 @@ async def api_error_handler(_request: Request, exc: APIError) -> JSONResponse:
     return JSONResponse(
         status_code=exc.status_code,
         content={"detail": exc.message, "error_code": exc.error_code},
+        headers=exc.headers,
     )
 
 
