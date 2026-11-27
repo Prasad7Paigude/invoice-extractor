@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+backend/.venv
+backend/.storage
+backend/.eval
+backend/tests
+frontend
+test_data_v1.1
+docs
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+*.log

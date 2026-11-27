@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: invoice-extractor-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: OCR_LANGUAGE
+        value: eng
+      - key: MAX_UPLOAD_MB
+        value: 20
+      - key: MAX_PAGES
+        value: 30
