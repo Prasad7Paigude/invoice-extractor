@@ -4,7 +4,7 @@ import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 import { Button } from '../ui/button'
 import { toCssPercent } from '../../source-mapping/adapter'
-import type { FieldGrounding, GroundingReport } from '../../types/invoice'
+import type { GroundingReport } from '../../types/invoice'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
 
@@ -84,8 +84,6 @@ export function PdfViewer({
       }
     }
   }
-
-  const selectedField = pageFields.find((c) => c.fieldPath === selectedFieldPath) ?? null
 
   function handlePageClick(e: React.MouseEvent<HTMLDivElement>) {
     const wrapper = pageWrapperRef.current

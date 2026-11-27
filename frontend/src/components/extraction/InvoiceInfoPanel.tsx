@@ -40,7 +40,7 @@ export function InvoiceInfoPanel({ extraction, grounding, selectedFieldPath, onS
   const additional = extraction.additional_information
 
   return (
-    <div className="h-full overflow-auto p-4 space-y-4">
+    <div ref={containerRef} className="h-full overflow-auto p-4 space-y-4">
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-900">Invoice metadata</h2>
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
